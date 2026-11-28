@@ -1,4 +1,25 @@
-/* =================================
+.main-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  background: #10233f;
+}
+
+.main-navigation a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 7px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.main-navigation a:hover {
+  background: #f58220;
+  color: white;
+}/* =================================
    XRENON SHOP - PREMIUM DESIGN
 ================================= */
 
