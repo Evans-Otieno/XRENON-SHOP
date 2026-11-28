@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | XRENON SHOP</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body {
+      margin: 0;
+      background: #f2f4f8;
+      font-family: Arial, sans-serif;
+    }
+
+    .admin-header {
+      background: #10233f;
+      color: white;
+      padding: 25px;
+    }
+
+    .admin-header h1 {
+      margin: 0 0 8px;
+    }
+
+    .admin-container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 15px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 23px;
+      border-radius: 13px;
+      box-shadow: 0 4px 15px rgba(0,0,0,.06);
+    }
+
+    .stat-card h3 {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .stat-card strong {
+      font-size: 28px;
+      color: #f58220;
+    }
+
+    .admin-section {
+      background: white;
+      padding: 22px;
+      border-radius: 13px;
+      margin-bottom: 25px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 550px;
+    }
+
+    th, td {
+      padding: 13px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #10233f;
+      color: white;
+    }
+
+    .admin-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .admin-links a {
+      background: #f58220;
+      color: white;
+      padding: 12px 17px;
+      text-decoration: none;
+      border-radius: 7px;
+    }
+
+    .notice {
+      background: #fff3df;
+      padding: 15px;
+      border-radius: 9px;
+      color: #805000;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="admin-header">
+    <h1>🛍️ XRENON SHOP</h1>
+    <p>Store Administration Dashboard</p>
+  </header>
+
+  <main class="admin-container">
+
+    <h2>Dashboard Overview</h2>
+
+    <nav class="admin-links">
+      <a href="index.html">View Store</a>
+      <a href="cart.html">View Cart</a>
+      <a href="checkout.html">Checkout Page</a>
+      <a href="about.html">About Store</a>
+    </nav>
+
+    <section class="stats">
+      <div class="stat-card">
+        <h3>Total Products</h3>
+        <strong id="totalProducts">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <h3>Product Categories</h3>
+        <strong id="totalCategories">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <h3>Brands</h3>
+        <strong id="totalBrands">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <h3>Last Order Items</h3>
+        <strong id="totalOrders">0</strong>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <h2>Product Inventory</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Brand</th>
+            <th>Category</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryTable"></tbody>
+      </table>
+    </section>
+
+    <section class="admin-section">
+      <h2>Store Categories</h2>
+      <div id="categoryList"></div>
+    </section>
+
+    <section class="admin-section">
+      <h2>Recent Order Overview</h2>
+      <div id="orderOverview">No recent order recorded.</div>
+    </section>
+
+    <div class="notice">
+      <strong>Important:</strong> This is a demonstration dashboard.
+      It does not yet have secure administrator login, a central database,
+      real order management or live inventory updates.
+      These features will require backend integration before launching a real store.
+    </div>
+
+  </main>
+
+  <script src="js/products.js"></script>
+
+  <script>
+    const products = window.products || [];
+
+    document.getElementById("totalProducts").textContent =
+      products.length;
+
+    document.getElementById("totalCategories").textContent =
+      new Set(products.map(p => p.category)).size;
+
+    document.getElementById("totalBrands").textContent =
+      new Set(products.map(p => p.brand)).size;
+
+    const lastOrder = JSON.parse(
+      localStorage.getItem("xrenonLastOrder") || "null"
+    );
+
+    document.getElementById("totalOrders").textContent =
+      lastOrder && lastOrder.items
+        ? lastOrder.items.reduce(
+            (sum, item) => sum + Number(item.quantity || 1), 0
+          )
+        : 0;
+
+    const inventory = document.getElementById("inventoryTable");
+
+    products.forEach(product => {
+      const row = document.createElement("tr");
+
+      [product.name, product.brand, product.category,
+       "KSh " + Number(product.price).toLocaleString()]
+        .forEach(value => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.appendChild(cell);
+        });
+
+      inventory.appendChild(row);
+    });
+
+    const categories = [...new Set(products.map(p => p.category))];
+
+    document.getElementById("categoryList").innerHTML =
+      categories.map(category =>
+        `<p>🛍️ ${category}</p>`
+      ).join("");
+
+    if (lastOrder) {
+      document.getElementById("orderOverview").textContent =
+        "Last order: " + (lastOrder.orderNumber || "Order recorded") +
+        " | Customer: " +
+        (lastOrder.customer?.name || "Not available");
+    }
+  </script>
+
+</body>
+</html>
