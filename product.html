@@ -1,140 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Product Details | XRENON SHOP</title>
-  <link rel="stylesheet" href="css/style.css">
-  <style>
-    .details-container {
-      max-width: 1100px;
-      margin: 45px auto;
-      padding: 25px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 35px;
-      background: white;
-      border-radius: 15px;
-      box-shadow: 0 5px 25px rgba(0,0,0,.08);
-    }
-    .details-container img {
-      width: 100%;
-      max-height: 430px;
-      object-fit: contain;
-      background: #f5f5f5;
-      border-radius: 12px;
-    }
-    .details-info h1 { margin: 12px 0; }
-    .details-price {
-      color: #ff6b00;
-      font-size: 27px;
-      font-weight: bold;
-      margin: 15px 0;
-    }
-    .details-info button {
-      background: #ff6b00;
-      color: white;
-      border: none;
-      padding: 14px 25px;
-      border-radius: 7px;
-      cursor: pointer;
-      margin: 15px 0;
-      font-weight: bold;
-    }
-    .details-info p { margin: 12px 0; }
-    .back-link {
-      display: inline-block;
-      margin: 25px 5%;
-      color: #ff6b00;
-      font-weight: bold;
-    }
-    @media(max-width:700px) {
-      .details-container {
-        grid-template-columns: 1fr;
-        margin: 15px;
-        padding: 15px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details | XRENON SHOP</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+body {background:#f4f6fa;font-family:Arial,sans-serif;margin:0}
+.header {background:#10233f;color:white;padding:20px;text-align:center}
+.container {max-width:1050px;margin:40px auto;padding:20px}
+.product-details {background:white;border-radius:18px;padding:25px;display:grid;grid-template-columns:1fr 1fr;gap:35px;box-shadow:0 5px 25px #0001}
+.product-details img {width:100%;height:380px;object-fit:contain}
+.info h1 {color:#10233f}
+.price {font-size:28px;color:#f58220;font-weight:bold}
+.brand {color:#777;font-weight:bold}
+button {border:0;padding:13px 20px;border-radius:8px;background:#f58220;color:white;font-weight:bold;cursor:pointer;margin:6px 4px 6px 0}
+.wishlist {background:#10233f}
+input {padding:12px;width:65px;border:1px solid #ddd;border-radius:7px}
+.description {line-height:1.8;color:#555}
+.back {display:inline-block;margin:20px 0;color:#10233f}
+@media(max-width:700px) {
+.product-details {grid-template-columns:1fr}
+.product-details img {height:280px}
+}
+</style>
 </head>
+
 <body>
 
-  <div class="top-bar">
-    Welcome to XRENON SHOP
-  </div>
+<header class="header">
+<h1>🛍️ XRENON SHOP</h1>
+<p>Discover More. Shop More.</p>
+</header>
 
-  <header class="header">
-    <a href="index.html" class="logo">
-      XRENON<span>SHOP</span>
-    </a>
-    <nav class="header-actions">
-      <a href="index.html">Home</a>
-      <a href="index.html#cart">
-        🛒 Cart (<span id="cartCount">0</span>)
-      </a>
-    </nav>
-  </header>
+<main class="container">
+<a href="index.html" class="back">← Back to Shopping</a>
 
-  <a href="index.html" class="back-link">
-    ← Back to Shopping
-  </a>
+<div id="productDetails"></div>
+</main>
 
-  <main id="productDetails">
-    <p style="text-align:center">Loading product...</p>
-  </main>
+<script src="js/products.js"></script>
 
-  <footer class="footer">
-    <h2>XRENON SHOP</h2>
-    <p>Your world of shopping, all in one place.</p>
-    <p>© 2026 XRENON SHOP</p>
-  </footer>
+<script>
+const params = new URLSearchParams(window.location.search);
+const productId = params.get("id");
 
-  <script src="js/products.js"></script>
-  <script src="js/app.js"></script>
+const product = (window.products || []).find(
+p => String(p.id) === String(productId)
+);
 
-  <script>
-    const params = new URLSearchParams(location.search);
-    const id = Number(params.get("id"));
-    const product = products.find(item => item.id === id);
+const container = document.getElementById("productDetails");
 
-    const container = document.getElementById("productDetails");
+if (!product) {
+container.innerHTML = `
+<div style="text-align:center;background:white;padding:40px;border-radius:15px">
+<h2>Product Not Found</h2>
+<p>This product may no longer be available.</p>
+<a href="index.html">Return to Shop</a>
+</div>`;
+} else {
 
-    if (product) {
-      container.innerHTML = `
-        <div class="details-container">
-          <div>
-            <img src="${product.image}"
-                 alt="${product.name}"
-                 onerror="this.src='https://placehold.co/500x400?text=XRENON+SHOP'">
-          </div>
+container.innerHTML = `
+<section class="product-details">
+<div>
+<img src="${product.image}" alt="${product.name}"
+onerror="this.src='https://placehold.co/500x400?text=XRENON+SHOP'">
+</div>
 
-          <div class="details-info">
-            <span class="product-brand">${product.brand}</span>
-            <h1>${product.name}</h1>
+<div class="info">
+<p class="brand">${product.brand}</p>
+<h1>${product.name}</h1>
+<p class="price">KSh ${Number(product.price).toLocaleString()}</p>
+<p>⭐ ${product.rating || 4.5} / 5</p>
 
-            <p>⭐ ${product.rating} / 5</p>
+<p class="description">
+${product.description || "Discover this product at XRENON SHOP."}
+</p>
 
-            <div class="details-price">
-              KSh ${product.price.toLocaleString("en-KE")}
-            </div>
+<p><strong>Category:</strong> ${product.category}</p>
+<p><strong>Availability:</strong> ${product.stock > 0 ? "In Stock" : "Check Availability"}</p>
 
-            <p><strong>Category:</strong> ${product.category}</p>
-            <p><strong>Brand:</strong> ${product.brand}</p>
-            <p><strong>Availability:</strong> ${product.stock} in stock</p>
+<label for="quantity"><strong>Quantity:</strong></label>
+<input type="number" id="quantity" value="1" min="1" max="10">
 
-            <p>${product.description}</p>
+<br><br>
 
-            <button onclick="addToCart(${product.id})">
-              Add to Cart 🛒
-            </button>
-          </div>
-        </div>
-      `;
-    } else {
-      container.innerHTML =
-        "<h2 style='text-align:center'>Product not found.</h2>";
-    }
-  </script>
+<button onclick="addProductToCart()">Add to Cart 🛒</button>
+<button class="wishlist" onclick="addProductToWishlist()">♡ Wishlist</button>
+
+<p id="message"></p>
+</div>
+</section>
+`;
+}
+
+function addProductToCart() {
+if (!product) return;
+
+const quantity = Number(document.getElementById("quantity").value);
+
+if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+alert("Choose a quantity between 1 and 10.");
+return;
+}
+
+let cart = JSON.parse(localStorage.getItem("xrenonCart") || "[]");
+
+const existing = cart.find(
+item => String(item.id) === String(product.id)
+);
+
+if (existing) {
+existing.quantity = Number(existing.quantity || 1) + quantity;
+} else {
+cart.push({...product, quantity});
+}
+
+localStorage.setItem("xrenonCart", JSON.stringify(cart));
+
+document.getElementById("message").textContent =
+"Product successfully added to your cart!";
+}
+
+function addProductToWishlist() {
+if (!product) return;
+
+let wishlist = JSON.parse(
+localStorage.getItem("xrenonWishlist") || "[]"
+);
+
+if (!wishlist.some(id => String(id) === String(product.id))) {
+wishlist.push(product.id);
+localStorage.setItem("xrenonWishlist", JSON.stringify(wishlist));
+document.getElementById("message").textContent =
+"Added to your wishlist!";
+} else {
+document.getElementById("message").textContent =
+"Already in your wishlist!";
+}
+}
+</script>
 
 </body>
 </html>
