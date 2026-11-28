@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | XRENON SHOP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background: #f3f5f9; }
+    .login-container {
+      max-width: 430px;
+      margin: 55px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    }
+    .login-container h1 {
+      text-align: center;
+      color: #10233f;
+    }
+    .login-container input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    .login-container button {
+      width: 100%;
+      padding: 14px;
+      background: #f58220;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .login-container p { text-align: center; }
+  </style>
+</head>
+<body>
+
+  <main class="login-container">
+    <h1>Welcome Back</h1>
+    <p>Login to XRENON SHOP</p>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <p id="message"></p>
+    <p>Don't have an account? <a href="register.html">Register here</a></p>
+    <p><a href="index.html">Back to Shopping</a></p>
+  </main>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      document.getElementById("message").textContent =
+        "Login is a demonstration only. Secure account authentication has not been connected yet.";
+    });
+  </script>
+
+</body>
+</html>
