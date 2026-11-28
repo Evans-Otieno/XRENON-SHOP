@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | XRENON SHOP</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body { background: #f3f5f9; }
+
+    .register-container {
+      max-width: 450px;
+      margin: 45px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    }
+
+    .register-container h1 {
+      text-align: center;
+      color: #10233f;
+    }
+
+    .register-container input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 14px;
+      margin: 9px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .register-container button {
+      width: 100%;
+      padding: 14px;
+      background: #f58220;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .register-container p { text-align: center; }
+  </style>
+</head>
+
+<body>
+
+  <main class="register-container">
+    <h1>Create Account</h1>
+    <p>Join XRENON SHOP today.</p>
+
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <input type="password" id="password" placeholder="Create Password" minlength="8" required>
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" minlength="8" required>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <p id="message"></p>
+
+    <p>Already registered? <a href="login.html">Login</a></p>
+    <p><a href="index.html">Back to Shopping</a></p>
+  </main>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const message = document.getElementById("message");
+
+      if (password !== confirmPassword) {
+        message.textContent = "Passwords do not match.";
+        message.style.color = "red";
+        return;
+      }
+
+      message.textContent =
+        "Registration page ready! Secure account creation still needs backend integration.";
+      message.style.color = "#159447";
+    });
+  </script>
+
+</body>
+</html>
