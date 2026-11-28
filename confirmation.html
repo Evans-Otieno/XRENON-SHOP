@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed | XRENON SHOP</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body {
+      margin: 0;
+      background: #f4f6fa;
+      font-family: Arial, sans-serif;
+    }
+
+    .confirmation {
+      max-width: 650px;
+      margin: 55px auto;
+      padding: 35px 22px;
+      text-align: center;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    }
+
+    .success-icon {
+      width: 85px;
+      height: 85px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: #e4f8eb;
+      color: #159447;
+      font-size: 48px;
+      line-height: 85px;
+    }
+
+    h1 { color: #10233f; }
+    .order-box {
+      margin: 25px 0;
+      padding: 18px;
+      background: #f4f6fa;
+      border-radius: 12px;
+    }
+
+    .order-box p { margin: 8px 0; }
+    .home-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 14px 25px;
+      color: white;
+      background: #f58220;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="confirmation">
+    <div class="success-icon">✓</div>
+
+    <h1>Thank You for Your Order!</h1>
+    <p>Your order has been received successfully.</p>
+
+    <div class="order-box">
+      <p><strong>Order Number:</strong></p>
+      <p id="orderNumber">Loading...</p>
+
+      <p><strong>Customer:</strong></p>
+      <p id="customerName">Loading...</p>
+
+      <p><strong>Payment Method:</strong></p>
+      <p id="paymentMethod">Loading...</p>
+
+      <p><strong>Items Ordered:</strong></p>
+      <p id="itemCount">Loading...</p>
+    </div>
+
+    <p>We appreciate you shopping with XRENON SHOP.</p>
+
+    <a href="index.html" class="home-btn">Continue Shopping</a>
+  </main>
+
+  <script>
+    const order = JSON.parse(
+      localStorage.getItem("xrenonLastOrder") || "null"
+    );
+
+    if (order) {
+      document.getElementById("orderNumber").textContent =
+        order.orderNumber || "Not available";
+
+      document.getElementById("customerName").textContent =
+        order.customer?.name || "Customer";
+
+      document.getElementById("paymentMethod").textContent =
+        order.paymentMethod || "Not available";
+
+      document.getElementById("itemCount").textContent =
+        (order.items || []).reduce(
+          (total, item) => total + Number(item.quantity || 1), 0
+        );
+    } else {
+      document.getElementById("orderNumber").textContent =
+        "No recent order found";
+
+      document.getElementById("customerName").textContent = "-";
+      document.getElementById("paymentMethod").textContent = "-";
+      document.getElementById("itemCount").textContent = "0";
+    }
+  </script>
+
+</body>
+</html>
