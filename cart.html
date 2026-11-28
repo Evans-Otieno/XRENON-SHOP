@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Shopping Cart | XRENON SHOP</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .cart-page {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    .cart-page h1 {
+      margin-bottom: 25px;
+      color: #101827;
+    }
+    .cart-product {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: white;
+      padding: 18px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,.06);
+      flex-wrap: wrap;
+    }
+    .cart-product img {
+      width: 100px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .cart-product-info {
+      flex: 1;
+      min-width: 130px;
+    }
+    .cart-product-info h3 {
+      font-size: 16px;
+    }
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .quantity-controls button {
+      padding: 7px 13px;
+      border: none;
+      background: #ff6b00;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .remove-button {
+      border: none;
+      color: #d63031;
+      background: transparent;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .cart-summary {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,.06);
+      margin-top: 25px;
+    }
+    .cart-summary h2 {
+      margin-bottom: 15px;
+    }
+    .checkout-link {
+      display: block;
+      text-align: center;
+      background: #159957;
+      color: white;
+      padding: 14px;
+      margin-top: 20px;
+      border-radius: 7px;
+      font-weight: bold;
+    }
+    .empty-cart {
+      text-align: center;
+      padding: 50px 15px;
+      background: white;
+      border-radius: 12px;
+    }
+    @media(max-width:500px) {
+      .cart-product img {
+        width: 75px;
+        height: 75px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">Welcome to XRENON SHOP</div>
+
+  <header class="header">
+    <a href="index.html" class="logo">XRENON<span>SHOP</span></a>
+    <a href="index.html" class="hero-button">Continue Shopping</a>
+  </header>
+
+  <main class="cart-page">
+    <h1>🛒 My Shopping Cart</h1>
+
+    <div id="cartPageItems"></div>
+
+    <div class="cart-summary">
+      <h2>Order Summary</h2>
+      <p>Items: <strong id="itemCount">0</strong></p>
+      <p>Subtotal: KSh <strong id="subtotal">0</strong></p>
+      <p>Delivery: <strong>Calculated at checkout</strong></p>
+      <h2>Total: KSh <span id="grandTotal">0</span></h2>
+
+      <a href="checkout.html" class="checkout-link">
+        Proceed to Checkout →
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <h2>XRENON SHOP</h2>
+    <p>Your world of shopping, all in one place.</p>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    function renderCartPage() {
+      const container = document.getElementById("cartPageItems");
+      let total = 0;
+      let count = 0;
+
+      if (!cart.length) {
+        container.innerHTML = `
+          <div class="empty-cart">
+            <h2>Your cart is empty 🛒</h2>
+            <p>Discover something amazing today!</p>
+            <a href="index.html" class="hero-button">
+              Start Shopping
+            </a>
+          </div>
+        `;
+      } else {
+        container.innerHTML = cart.map(item => {
+          const product = products.find(p => p.id === item.id);
+          if (!product) return "";
+
+          const subtotal = product.price * item.quantity;
+          total += subtotal;
+          count += item.quantity;
+
+          return `
+            <div class="cart-product">
+              <img src="${product.image}" alt="${product.name}">
+              <div class="cart-product-info">
+                <h3>${product.name}</h3>
+                <p>${product.brand}</p>
+                <strong>KSh ${product.price.toLocaleString("en-KE")}</strong>
+              </div>
+
+              <div class="quantity-controls">
+                <button onclick="changeQuantity(${item.id},-1);renderCartPage()">−</button>
+                <span>${item.quantity}</span>
+                <button onclick="changeQuantity(${item.id},1);renderCartPage()">+</button>
+              </div>
+
+              <button class="remove-button"
+                onclick="removeFromCart(${item.id});renderCartPage()">
+                Remove
+              </button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("itemCount").textContent = count;
+      document.getElementById("subtotal").textContent =
+        total.toLocaleString("en-KE");
+      document.getElementById("grandTotal").textContent =
+        total.toLocaleString("en-KE");
+    }
+
+    renderCartPage();
+  </script>
+
+</body>
+</html>
